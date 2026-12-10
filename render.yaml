@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: findit-lost-and-found
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_VISION_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: MATCH_WEIGHT_IMAGE
+        value: "0.25"
+      - key: MATCH_WEIGHT_DESCRIPTION
+        value: "0.35"
+      - key: MATCH_WEIGHT_CATEGORY
+        value: "0.15"
+      - key: MATCH_WEIGHT_LOCATION
+        value: "0.15"
+      - key: MATCH_WEIGHT_TIME
+        value: "0.10"
